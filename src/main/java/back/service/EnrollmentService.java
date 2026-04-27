@@ -2,9 +2,11 @@ package back.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
 
 import back.entity.Course;
 import back.entity.Enrollment;
@@ -14,6 +16,7 @@ import back.repository.EnrollmentRepository;
 import back.repository.StudentRepository;
 
 @Service
+@Transactional
 public class EnrollmentService {
 
     @Autowired
@@ -71,9 +74,25 @@ public class EnrollmentService {
         Student student = studentRepo.findById(studentId).orElse(null);
 
         if (student == null) {
-            return null;
+            return new ArrayList<>();
         }
 
         return enrollmentRepo.findByStudent(student);
+    }
+    public String deleteCourse(Long courseId) {
+
+        Course course = courseRepo.findById(courseId).orElse(null);
+
+        if (course == null) {
+            return "Course not found";
+        }
+
+        // 🔥 STEP 1: delete all enrollments related to this course
+        enrollmentRepo.deleteByCourse(course);
+
+        // 🔥 STEP 2: delete course
+        courseRepo.deleteById(courseId);
+
+        return "Course and related enrollments deleted successfully";
     }
 }

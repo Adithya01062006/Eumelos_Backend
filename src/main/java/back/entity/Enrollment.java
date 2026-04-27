@@ -18,7 +18,9 @@ public class Enrollment {
     @JoinColumn(name = "course_id")
     private Course course;
 
+    @com.fasterxml.jackson.annotation.JsonFormat(pattern = "HH:mm:ss")
     private LocalTime startTime;
+    @com.fasterxml.jackson.annotation.JsonFormat(pattern = "HH:mm:ss")
     private LocalTime endTime;
 
     @Column(length = 6)

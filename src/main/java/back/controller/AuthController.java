@@ -1,10 +1,12 @@
 package back.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import back.dto.LoginRequest;
 import back.dto.LoginResponse;
+import back.dto.UserDTO;
 import back.service.AuthService;
 
 @RestController
@@ -15,7 +17,26 @@ public class AuthController {
     private AuthService authService;
 
     @PostMapping("/student/login")
-    public LoginResponse login(@RequestBody LoginRequest request) {
+    public LoginResponse studentLogin(@RequestBody LoginRequest request) {
         return authService.loginStudent(request);
+    }
+
+    @PostMapping("/admin/login")
+    public LoginResponse adminLogin(@RequestBody LoginRequest request) {
+        return authService.loginAdmin(request);
+    }
+
+    @PostMapping("/admin/register")
+    public ResponseEntity<?> adminRegister(@RequestBody back.entity.Admin admin) {
+        return authService.registerAdmin(admin);
+    }
+
+    @GetMapping("/me")
+    public UserDTO getProfile(@RequestHeader(value = "Authorization", required = false) String authHeader) {
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            return authService.getProfile(token);
+        }
+        return null;
     }
 }

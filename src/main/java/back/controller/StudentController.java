@@ -1,10 +1,11 @@
 package back.controller;
 
+import back.entity.Student;
+import back.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import back.entity.Student;
-import back.repository.StudentRepository;
+import java.util.List;
 
 @RestController
 @RequestMapping("/student")
@@ -19,7 +20,19 @@ public class StudentController {
     }
 
     @GetMapping("/all")
-    public Object getAllStudents() {
+    public List<Student> getAllStudents() {
         return studentRepo.findAll();
+    }
+
+    @PutMapping("/update/{id}")
+    public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
+        student.setId(id);
+        return studentRepo.save(student);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteStudent(@PathVariable Long id) {
+        studentRepo.deleteById(id);
+        return "Deleted";
     }
 }

@@ -8,10 +8,13 @@ public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Column(nullable = false)
     private String name;
+    @Column(nullable = false)
     private String password;
+    @Column(nullable = false, unique = true)
     private String rollno;
+    @Column(nullable = false, unique = true)
     private String email;
 
     // ===== GETTERS & SETTERS =====
@@ -51,4 +54,9 @@ public class Student {
     public void setEmail(String email) {
         this.email = email;
     }
+
+	public void setId(Long id2) {
+		// TODO Auto-generated method stub
+		
+	}
 }
